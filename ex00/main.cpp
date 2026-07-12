@@ -17,15 +17,22 @@ int main()
     l.push_back(14);
     l.push_back(50);
 
-    if (!easyfind(v, 3))
+    if (easyfind(v, 2) != v.end())
         std::cout << "Success" << std::endl;
     else
         std::cout << "Failed" << std::endl;
-    if (!easyfind(l, 3))
+    if (easyfind(v, 44) != v.end())
         std::cout << "Success" << std::endl;
     else
         std::cout << "Failed" << std::endl;
-    
+    if (easyfind(l, 0) != l.end())
+        std::cout << "Success" << std::endl;
+    else
+        std::cout << "Failed" << std::endl;
+    if (easyfind(l, 50) != l.end())
+        std::cout << "Success" << std::endl;
+    else
+        std::cout << "Failed" << std::endl;
 
 
 

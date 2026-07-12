@@ -7,12 +7,12 @@
 
 template <typename T>
 
-int easyfind(T &c, int n)
+typename T::iterator easyfind(T &c, int n)
 {
     typename T::iterator it = std::find(c.begin(), c.end(), n);
     if (it == c.end())
-        return 1;
-    return 0;
+        return c.end();
+    return it;
 }
 
 #endif

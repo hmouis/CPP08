@@ -4,10 +4,9 @@
 Span::Span() {}
 Span::Span(unsigned int N): N(N) {}
 Span::~Span() {}
-Span::Span(const Span& other)
+Span::Span(const Span& other): N(0)
 {
-    N = other.N;
-    arr = other.arr;
+    *this = other;
 }
 Span& Span::operator=(const Span& other)
 {
@@ -27,7 +26,7 @@ void Span::addNumber(int n)
 
 int Span::shortestSpan()
 {
-    if (arr.size() <= 1)
+    if (arr.size() < 2)
         throw std::runtime_error("Span has less than 2 elements");
     std::sort(arr.begin(), arr.end());
     std::vector<int>::iterator it = arr.begin();
@@ -35,7 +34,7 @@ int Span::shortestSpan()
     for (it = arr.begin(); it != arr.end(); it++)
     {
         if (it + 1 != arr.end() && (*(it + 1) - *it) < shortestSpan)
-            shortestSpan = *(it + 1) - *it;  
+            shortestSpan = *(it + 1) - *it;
     }
     return shortestSpan;
 }
